@@ -9,7 +9,7 @@ class UserResponse(BaseModel):
     first_name: str
     last_name: str
     email: str
-    phone: str
+    phone: Optional[str] = None
     address_city: str
     address_country: str
     gender: GenderEnum

@@ -52,7 +52,7 @@ async def create_user(user: UserRequest, hashed_password: str):
 
 
 async def delete_user_by_id(id: int):
-    query = f"DELETE FORM {TABLE_NAME} WHERE id =:user_id"
+    query = f"DELETE FROM {TABLE_NAME} WHERE user_id = :user_id"
     await database.execute(query, values={"user_id": id})
 
 

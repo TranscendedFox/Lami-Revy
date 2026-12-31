@@ -1,17 +1,13 @@
-import os
-import openai
-
 from openai import OpenAI
 
-# ENTER KEY
-os.environ[
-    "OPENAI_API_KEY"] = ""
+from config.config import Config
 
-client = OpenAI()
+config = Config()
 
 
 def get_response(messages_buffer):
     try:
+        client = OpenAI(api_key=config.OPENAI_API_KEY)
         response = client.chat.completions.create(
             model="gpt-3.5-turbo",
             messages=messages_buffer
